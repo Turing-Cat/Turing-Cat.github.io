@@ -1,5 +1,5 @@
 ---
-title: 我的日常开发工具栈：从 AI Agent 到原生桌面工具
+title: 个人开发工具栈
 date: 2026-12-06 18:00:00 +0800
 categories: [工具]
 tags: [开源, 工具, 终端, agent, 开发环境]
