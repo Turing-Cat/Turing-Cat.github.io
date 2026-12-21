@@ -1,0 +1,19 @@
+{%- comment -%}
+  Chronological issue number for a post.
+
+  site.posts is newest first, so rindex 1 is the oldest post. The number is
+  derived from the collection at build time, never stored in front matter, so
+  a new post never needs a manual edit. Outputs `aa_issue_text`.
+{%- endcomment -%}
+{%- assign aa_issue = 0 -%}
+{%- for aa_post in site.posts -%}
+  {%- if aa_post.url == include.post.url -%}
+    {%- assign aa_issue = forloop.rindex -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if aa_issue < 10 -%}
+  {%- assign aa_issue_text = aa_issue | prepend: '0' -%}
+{%- else -%}
+  {%- assign aa_issue_text = aa_issue | append: '' -%}
+{%- endif -%}

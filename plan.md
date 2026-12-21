@@ -245,21 +245,46 @@ git push origin main
 
 ---
 
-## 🎨 Cloud Style 主题改造（`ui/cloud-style` 分支）
+## 🎨 Apple Editorial 改造（`apple-design` + `reframe`）
 
-设计语言参照 cloudflare.com：橙 `#F6821F`、近黑 `#1D1D1D` / 近白 `#F7F7F7`、大字号标题、
-等宽小标签、方角、4px 间距网格、实心方按钮。未使用其 logo/插图/文案/商标。
-完整改动说明见 `docs/ui-cloud-style.md`。
+第一轮把 Apple 平台的 token 换对：系统字体（SF Pro / PingFang SC，不再请求自定义字体）、
+灰底白卡、系统蓝、半透明材质、按压反馈、移动抽屉拖拽关闭。第二轮把「像 Apple」落到
+**编辑式版面与艺术指导**：`visual hierarchy`、`art direction`、`chrome-light`、`hero`、
+`key art`、`bento grid`、`type scale`、`full-bleed`、`whitespace`、`scrollytelling`、
+`Liquid Glass`、`optical sizing`。未使用 Apple 的 logo、产品图、文案或商标。
+完整说明、对比度实测与截图见 `docs/ui-apple-editorial.md`。
 
-### 从 gem 复制的文件（`jekyll-theme-chirpy 7.4.1`）
+### 从 gem 复制/覆盖的文件（`jekyll-theme-chirpy 7.4.1`）
 
-| 文件 | 来源 | 为什么必须复制 |
-|---|---|---|
-| `_layouts/home.html` | gem 7.4.1 `_layouts/home.html` | 首页卡片原本只输出日期与分类，没有标签。要满足“日期与标签同一行”，必须在模板里插入 `<span class="card-tags">`，CSS 无法生成标签内容。除新增的 8 行标签块外与 gem 完全一致，升级时只需 diff 这一个文件。 |
+| 文件 | 改动 |
+|---|---|
+| `_layouts/default.html` | body layout class；撤掉桌面侧栏与右 panel；保留隐藏 `#toc` 给 tocbot；页脚挂载点 |
+| `_layouts/home.html` | hero → bento → river → publisher；保留 pinned/normal 排序与分页逻辑 |
+| `_layouts/post.html` | 黑底 story header、46rem 阅读列、TOC 触发条/弹层、主题尾部组件 |
+| `_layouts/page.html` | 分类/标签/归档/关于的页头（brand 眉题 + 大标题 + lede） |
+| `_includes/topbar.html` | 全局导航（5 个 tab、搜索、主题切换、`is-ink` 状态） |
+| `_includes/sidebar.html` | 移除重复的 `#mode-toggle`；加入抽屉关闭按钮；过滤占位的 Twitter 链接 |
+| `_includes/footer.html` | 品牌声明 + 浏览/联系两列 + 法务行 |
+| `_includes/search-results.html` / `_includes/search-loader.html` | 编辑式搜索结果行、空态热门标签、键盘友好 |
+| `assets/js/data/search.json` | 覆盖主题搜索索引；摘要走 `aa-summary`，不截入代码 |
 
-### 其余改动的落点（不复制 gem 文件）
+### 本地新增
 
-- `assets/css/jekyll-theme-chirpy.scss`：重写 84 个 Chirpy 变量（亮/暗各 97 条声明），末尾追加覆盖层（排版、卡片、代码块、TOC、标签、分页、侧栏、页脚、Mermaid）。
-- `_includes/metadata-hook.html`：Chirpy 官方自定义 head 挂载点（gem 中仅一行注释），用于 `theme-color` 与加载下面的脚本。
-- `assets/js/cf-mermaid.js`：新增文件。给 Mermaid 套站点配色、修复主题里的无效 ARIA 与键盘不可达的横向滚动区、让已安装 PWA 的设备拿到新样式。
-- `Gemfile`：补 Ruby 3.4 不再默认携带的 `erb`/`csv`/`base64`/`bigdecimal`/`logger`。
+- `_includes/apple-hero.html`：首页首屏（标题、无代码摘要、胶囊 CTA、期号水印与分类色晕）。
+- `_includes/apple-tile.html` / `apple-river-item.html`：bento 单元格与 river 行。
+- `_includes/aa-issue.html` / `aa-tone.html` / `aa-summary.html`：自动期号、分类色相、停在第一个代码块/表格前的摘要。
+- `assets/js/apple-ui.js`：阅读进度、顶栏 `is-ink`/`is-scrolled`、抽屉状态/焦点陷阱/拖拽、搜索模式、
+  TOC 触发器与弹层（全部宽度）、滚动揭示、期号视差。
+- `assets/js/apple-mermaid.js`：系统字体 + 亮/暗 Apple 配色的 Mermaid；保留可访问性修复与 PWA 刷新。
+- `assets/css/system-fonts.css` + `_data/origin/cors.yml`：用空本地样式表替换主题的 Google Fonts 挂载点。
+- `docs/ui-apple-editorial.md` + `docs/ui-apple-editorial-*.png`：本轮的设计文档与截图。
+
+### 其他落点
+
+- `assets/css/jekyll-theme-chirpy.scss`：84 个 Chirpy 变量的亮/暗值 + `--aa-*` 扩展 token +
+  「Apple Style」表面层 + `Apple Editorial` 版面层（顶栏、hero、bento、river、
+  publisher、story header、阅读列、TOC 导航条、搜索、内页、页脚、揭示与无障碍媒体查询）。
+- `_config.yml`：增加 `brand_name: Turing-Cat`，顶栏/页脚使用短字标。
+- `_includes/metadata-hook.html`：`theme-color`、`aa-js` 预标记与 2.5s 兜底、`apple-mermaid.js` 与 `apple-ui.js`。
+- `_layouts/home.html` 的第 2 页及以后不再显示 hero；页面唯一 `<h1>` 为「全部文章」。
+- 删除 `assets/fonts/*.woff2`（系统字体替代）；`assets/js/cf-mermaid.js` 改名为 `apple-mermaid.js`。

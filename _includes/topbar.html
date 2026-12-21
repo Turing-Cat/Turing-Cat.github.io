@@ -1,0 +1,91 @@
+{%- comment -%}
+  Global navigation.
+
+  The IDs (topbar-title, search-trigger, search-input, search-cancel,
+  sidebar-trigger, mode-toggle) are the hooks Chirpy's theme.min.js and
+  home.min.js already bind to. Keeping them lets the theme's search, theme
+  switcher and mobile drawer work without forking its JavaScript.
+{%- endcomment -%}
+{%- assign ink_head = false -%}
+{%- if page.layout == 'post' -%}
+  {%- assign ink_head = true -%}
+{%- elsif page.layout == 'home' and paginator.page == 1 -%}
+  {%- assign ink_head = true -%}
+{%- endif -%}
+<header id="topbar-wrapper" class="flex-shrink-0{% if ink_head %} is-ink{% endif %}" aria-label="站点导航">
+  <nav id="topbar" class="aa-topbar" aria-label="主导航">
+    <a id="topbar-title" class="aa-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
+      {{ site.brand_name | default: site.title }}
+    </a>
+
+    <div class="aa-nav">
+      <a
+        class="aa-nav__link{% if page.layout == 'home' %} is-current{% endif %}"
+        href="{{ '/' | relative_url }}"
+        {% if page.layout == 'home' %}aria-current="page"{% endif %}
+      >
+        {{- site.data.locales[include.lang].tabs.home | default: '首页' -}}
+      </a>
+      {%- for tab in site.tabs -%}
+        {%- capture tab_name -%}{{ tab.url | split: '/' }}{%- endcapture -%}
+        {%- assign tab_label = site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -%}
+        {%- assign tab_current = false -%}
+        {%- if page.url == tab.url -%}
+          {%- assign tab_current = true -%}
+        {%- endif -%}
+        <a
+          class="aa-nav__link{% if tab_current %} is-current{% endif %}"
+          href="{{ tab.url | relative_url }}"
+          {% if tab_current %}aria-current="page"{% endif %}
+        >
+          {{- tab_label -}}
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="aa-topbar__right">
+      <search id="search" role="search">
+        <svg class="aa-icon aa-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4.2 4.2"/>
+        </svg>
+        <input
+          class="form-control"
+          id="search-input"
+          type="search"
+          aria-label="搜索文章"
+          autocomplete="off"
+          placeholder="{{ site.data.locales[include.lang].search.hint | default: '搜索' }}..."
+        >
+      </search>
+
+      <div class="aa-topbar__actions">
+        <button type="button" id="search-trigger" class="aa-iconbtn" aria-label="搜索">
+          <svg class="aa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="m16 16 4.2 4.2"/>
+          </svg>
+        </button>
+
+        {%- unless site.theme_mode -%}
+          <button type="button" id="mode-toggle" class="aa-iconbtn" aria-label="切换深浅色">
+            <svg class="aa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.25"/>
+              <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+        {%- endunless -%}
+
+        <button type="button" id="sidebar-trigger" class="aa-iconbtn" aria-label="打开菜单">
+          <svg class="aa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7.5h16M4 12h16M4 16.5h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
+        {{- site.data.locales[include.lang].search.cancel | default: '取消' -}}
+      </button>
+    </div>
+  </nav>
+</header>

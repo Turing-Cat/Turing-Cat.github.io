@@ -1,0 +1,172 @@
+---
+layout: default
+tail_includes:
+  - related-posts
+  - post-nav
+script_includes:
+  - comment
+---
+
+{% include lang.html %}
+
+{% include toc-status.html %}
+
+{%- include aa-tone.html post=page -%}
+{%- include aa-issue.html post=page -%}
+{%- assign primary_category = page.categories | first -%}
+{%- capture category_url -%}/categories/{{ primary_category | slugify | url_encode }}/{%- endcapture -%}
+{%- assign category_key = primary_category | downcase -%}
+{%- assign eyebrow_tag = '' -%}
+{%- for tag in page.tags -%}
+  {%- assign tag_key = tag | downcase -%}
+  {%- if tag_key != category_key -%}
+    {%- assign eyebrow_tag = tag -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<article class="aa-post" data-toc="{{ enable_toc }}">
+  <header class="aa-story" data-aa-tone="{{ aa_tone }}">
+    <div class="aa-story__glow" aria-hidden="true"></div>
+    <span class="aa-story__ghost" aria-hidden="true">{{ aa_issue_text }}</span>
+
+    <div class="aa-story__inner aa-shell">
+      <p class="aa-eyebrow aa-story__eyebrow">
+        {%- if primary_category -%}
+          <a class="aa-story__cat" href="{{ category_url | relative_url }}">
+            <span class="aa-dot" aria-hidden="true"></span>
+            {{- primary_category -}}
+          </a>
+        {%- endif -%}
+        {%- if eyebrow_tag != '' -%}
+          <span class="aa-sep" aria-hidden="true">·</span>
+          <span class="aa-story__tag">{{ eyebrow_tag }}</span>
+        {%- endif -%}
+      </p>
+
+      <h1 data-toc-skip>{{ page.title }}</h1>
+
+      {% if page.description %}
+        <p class="aa-story__desc">{{ page.description }}</p>
+      {% endif %}
+
+      <div class="aa-story__meta">
+        <span class="aa-story__byline">
+          {% if page.author %}
+            {% assign authors = page.author %}
+          {% elsif page.authors %}
+            {% assign authors = page.authors %}
+          {% endif %}
+
+          {% if authors %}
+            {% for author in authors %}
+              {% if site.data.authors[author].url -%}
+                <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
+              {%- else -%}
+                {{ site.data.authors[author].name }}
+              {%- endif -%}
+              {% unless forloop.last %}、{% endunless %}
+            {% endfor %}
+          {% else %}
+            <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
+          {% endif %}
+        </span>
+
+        <span class="aa-sep" aria-hidden="true">·</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
+
+        {% if page.last_modified_at and page.last_modified_at != page.date %}
+          <span class="aa-sep" aria-hidden="true">·</span>
+          <span>更新于 {{ page.last_modified_at | date: '%Y年%-m月%-d日' }}</span>
+        {% endif %}
+
+        <span class="aa-sep" aria-hidden="true">·</span>
+        {% include read-time.html content=content prompt=true lang=lang %}
+
+        {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
+          <span class="aa-sep" aria-hidden="true">·</span>
+          <span>
+            <em id="pageviews">
+              <i class="fas fa-spinner fa-spin small"></i>
+            </em>
+            {{ site.data.locales[lang].post.pageview_measure }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if enable_toc %}
+    <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
+      <span class="label text-truncate">{{ page.title }}</span>
+      <button type="button" class="toc-trigger btn me-1" aria-label="打开目录">
+        <i class="fa-solid fa-list-ul fa-fw" aria-hidden="true"></i>
+      </button>
+    </div>
+  {% endif %}
+
+  <div class="aa-post__body">
+    {% if enable_toc %}
+      <button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm">
+        <span class="label ps-2 pe-1">{{- site.data.locales[lang].panel.toc -}}</span>
+        <i class="fa-solid fa-angle-right fa-fw" aria-hidden="true"></i>
+      </button>
+
+      <dialog id="toc-popup" class="p-0" aria-label="文章目录">
+        <div class="header d-flex flex-row align-items-center justify-content-between">
+          <div class="label text-truncate py-2 ms-4">{{- page.title -}}</div>
+          <button id="toc-popup-close" type="button" class="btn mx-1 my-1 opacity-75" aria-label="关闭目录">
+            <i class="fas fa-close" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="toc-popup-content" class="px-4 py-3 pb-4"></div>
+      </dialog>
+    {% endif %}
+
+    <div class="content">
+      {{ content }}
+    </div>
+
+    <div class="post-tail-wrapper text-muted">
+      {% if page.categories.size > 0 %}
+        <div class="post-meta mb-3">
+          <i class="far fa-folder-open fa-fw me-1" aria-hidden="true"></i>
+          {% for category in page.categories %}
+            <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
+            {%- unless forloop.last -%}、{%- endunless -%}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if page.tags.size > 0 %}
+        <div class="post-tags">
+          <i class="fa fa-tags fa-fw me-1" aria-hidden="true"></i>
+          {% for tag in page.tags %}
+            <a
+              href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
+              class="post-tag no-text-decoration"
+            >
+              {{- tag -}}
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="post-tail-bottom d-flex justify-content-between align-items-center mt-5 pb-2">
+        <div class="license-wrapper">
+          {% if site.data.locales[lang].copyright.license.template %}
+            {% capture _replacement %}
+          <a href="{{ site.data.locales[lang].copyright.license.link }}">
+            {{ site.data.locales[lang].copyright.license.name }}
+          </a>
+          {% endcapture %}
+
+            {{ site.data.locales[lang].copyright.license.template | replace: ':LICENSE_NAME', _replacement }}
+          {% endif %}
+        </div>
+
+        {% include post-sharing.html lang=lang %}
+      </div>
+    </div>
+  </div>
+</article>

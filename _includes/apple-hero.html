@@ -1,0 +1,32 @@
+{%- assign post = include.post -%}
+{%- include aa-tone.html post=post -%}
+{%- include aa-issue.html post=post -%}
+{%- assign primary_category = post.categories | first | default: '文章' -%}
+{%- capture aa_summary -%}{%- include aa-summary.html post=post length=124 -%}{%- endcapture -%}
+
+<section class="aa-hero" data-aa-tone="{{ aa_tone }}" aria-labelledby="aa-hero-title">
+  <div class="aa-hero__glow" aria-hidden="true"></div>
+  <div class="aa-hero__ghost" aria-hidden="true">{{ aa_issue_text }}</div>
+
+  <div class="aa-hero__inner aa-shell">
+    <p class="aa-hero__eyebrow aa-eyebrow">
+      <span class="aa-dot" aria-hidden="true"></span>
+      {{ primary_category }}
+      <span class="aa-sep" aria-hidden="true">·</span>
+      {{ post.date | date: '%Y年%-m月%-d日' }}
+    </p>
+
+    <h1 id="aa-hero-title" class="aa-hero__title">{{ post.title }}</h1>
+
+    <p class="aa-hero__lede">{{ aa_summary }}</p>
+
+    <div class="aa-hero__actions">
+      <a class="aa-btn aa-btn--primary" href="{{ post.url | relative_url }}">阅读文章</a>
+      <a class="aa-btn aa-btn--ghost" href="{{ '/archives/' | relative_url }}">浏览全部文章</a>
+    </div>
+  </div>
+
+  <a class="aa-hero__scroll" href="#latest" aria-label="前往最新文章">
+    <span aria-hidden="true"></span>
+  </a>
+</section>

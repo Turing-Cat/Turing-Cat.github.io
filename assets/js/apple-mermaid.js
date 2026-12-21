@@ -1,5 +1,5 @@
 /*!
- * Claude Style for Mermaid — keeps diagrams on the site palette.
+ * Apple Style for Mermaid — keeps diagrams on the site palette.
  *
  * jekyll-theme-chirpy 7.4.1 renders Mermaid with `theme: 'default'` (light)
  * or `'dark'` and offers no hook for theme variables. This file is loaded
@@ -73,7 +73,7 @@
   const refreshPwaCache = async () => {
     if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
     // One forced reload per session is enough; this only guards a reload loop.
-    if (sessionStorage.getItem('cf-pwa-reloaded') === '1') return;
+    if (sessionStorage.getItem('aa-pwa-reloaded') === '1') return;
 
     const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find((l) =>
       /jekyll-theme-chirpy\.css/.test(l.href)
@@ -82,7 +82,7 @@
 
     try {
       const url = new URL(link.href);
-      const head = await fetch(`${url.pathname}?cf=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
+      const head = await fetch(`${url.pathname}?aa=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
       const now = head.headers.get('etag') || head.headers.get('content-length');
       if (!now) return;
 
@@ -91,7 +91,7 @@
         const cached = await (await caches.open(key)).match(url.href);
         const then = cached && (cached.headers.get('etag') || cached.headers.get('content-length'));
         if (then && then !== now) {
-          sessionStorage.setItem('cf-pwa-reloaded', '1');
+          sessionStorage.setItem('aa-pwa-reloaded', '1');
           await Promise.all(keys.map((k) => caches.delete(k)));
           window.location.reload();
           return;
@@ -106,11 +106,11 @@
 
   /* --- Mermaid palette ----------------------------------------- */
   const FONT =
-    'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+    '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
   const SOFT_NODES =
-    '.node rect, .node polygon, .node path { rx: 6; ry: 6; }' +
-    '.cluster rect { rx: 8; ry: 8; }' +
+    '.node rect, .node polygon, .node path { rx: 8; ry: 8; }' +
+    '.cluster rect { rx: 10; ry: 10; }' +
     '.edgeLabel rect { rx: 4; ry: 4; }';
 
   // 4px-grid spacing on every diagram family, and no auto-shrinking: on a
@@ -144,50 +144,50 @@
     themeVariables: {
       fontFamily: FONT,
       fontSize: '16px',
-      background: '#faf9f5',
+      background: '#f5f5f7',
       primaryColor: '#ffffff',
-      primaryTextColor: '#141413',
-      primaryBorderColor: '#8a877f',
-      secondaryColor: '#e8e6dc',
-      secondaryTextColor: '#141413',
-      secondaryBorderColor: '#d5d1c4',
-      tertiaryColor: '#f2f0e7',
-      tertiaryTextColor: '#141413',
-      tertiaryBorderColor: '#e3e0d4',
-      lineColor: '#8a877f',
-      textColor: '#141413',
+      primaryTextColor: '#1d1d1f',
+      primaryBorderColor: '#86868b',
+      secondaryColor: '#e8e8ed',
+      secondaryTextColor: '#1d1d1f',
+      secondaryBorderColor: '#d2d2d7',
+      tertiaryColor: '#f2f2f7',
+      tertiaryTextColor: '#1d1d1f',
+      tertiaryBorderColor: '#e5e5ea',
+      lineColor: '#86868b',
+      textColor: '#1d1d1f',
       mainBkg: '#ffffff',
-      nodeBorder: '#8a877f',
-      nodeTextColor: '#141413',
-      clusterBkg: '#e8e6dc',
-      clusterBorder: '#dcd7ca',
-      titleColor: '#141413',
-      edgeLabelBackground: '#faf9f5',
-      labelBackground: '#faf9f5',
-      noteBkgColor: '#f7ece5',
-      noteTextColor: '#141413',
-      noteBorderColor: '#d97757',
+      nodeBorder: '#86868b',
+      nodeTextColor: '#1d1d1f',
+      clusterBkg: '#e8e8ed',
+      clusterBorder: '#d2d2d7',
+      titleColor: '#1d1d1f',
+      edgeLabelBackground: '#f5f5f7',
+      labelBackground: '#f5f5f7',
+      noteBkgColor: '#e8f1ff',
+      noteTextColor: '#1d1d1f',
+      noteBorderColor: '#0071e3',
       actorBkg: '#ffffff',
-      actorBorder: '#8a877f',
-      actorTextColor: '#141413',
-      actorLineColor: '#8a877f',
-      signalColor: '#8a877f',
-      signalTextColor: '#141413',
-      labelBoxBkgColor: '#e8e6dc',
-      labelBoxBorderColor: '#d5d1c4',
-      labelTextColor: '#141413',
-      loopTextColor: '#141413',
-      activationBkgColor: '#f3f1e9',
-      activationBorderColor: '#8a877f',
+      actorBorder: '#86868b',
+      actorTextColor: '#1d1d1f',
+      actorLineColor: '#86868b',
+      signalColor: '#86868b',
+      signalTextColor: '#1d1d1f',
+      labelBoxBkgColor: '#e8e8ed',
+      labelBoxBorderColor: '#d2d2d7',
+      labelTextColor: '#1d1d1f',
+      loopTextColor: '#1d1d1f',
+      activationBkgColor: '#f2f2f7',
+      activationBorderColor: '#86868b',
       sequenceNumberColor: '#ffffff',
-      pie1: '#d97757',
-      pie2: '#141413',
-      pie3: '#a8502f',
-      pie4: '#8a877f',
-      pie5: '#d5d1c4',
-      pie6: '#6a9bcc',
-      pie7: '#788c5d',
-      pie8: '#e8e6dc',
+      pie1: '#007aff',
+      pie2: '#34c759',
+      pie3: '#ff9500',
+      pie4: '#ff2d55',
+      pie5: '#af52de',
+      pie6: '#5ac8fa',
+      pie7: '#a2845e',
+      pie8: '#8e8e93',
       pieTitleTextSize: '14px',
       pieSectionTextSize: '13px',
       pieLegendTextSize: '13px',
@@ -202,50 +202,50 @@
     themeVariables: {
       fontFamily: FONT,
       fontSize: '16px',
-      background: '#141413',
-      primaryColor: '#1f1e1c',
-      primaryTextColor: '#faf9f5',
-      primaryBorderColor: '#6e6a60',
-      secondaryColor: '#2a2823',
-      secondaryTextColor: '#faf9f5',
-      secondaryBorderColor: '#302e29',
-      tertiaryColor: '#1a1918',
-      tertiaryTextColor: '#faf9f5',
-      tertiaryBorderColor: '#302e29',
-      lineColor: '#b0aea5',
-      textColor: '#faf9f5',
-      mainBkg: '#1f1e1c',
-      nodeBorder: '#6e6a60',
-      nodeTextColor: '#faf9f5',
-      clusterBkg: '#1a1918',
-      clusterBorder: '#302e29',
-      titleColor: '#faf9f5',
-      edgeLabelBackground: '#141413',
-      labelBackground: '#141413',
-      noteBkgColor: '#2b211d',
-      noteTextColor: '#faf9f5',
-      noteBorderColor: '#d97757',
-      actorBkg: '#1f1e1c',
-      actorBorder: '#6e6a60',
-      actorTextColor: '#faf9f5',
-      actorLineColor: '#b0aea5',
-      signalColor: '#b0aea5',
-      signalTextColor: '#faf9f5',
-      labelBoxBkgColor: '#1a1918',
-      labelBoxBorderColor: '#302e29',
-      labelTextColor: '#faf9f5',
-      loopTextColor: '#faf9f5',
-      activationBkgColor: '#2a2823',
-      activationBorderColor: '#6e6a60',
-      sequenceNumberColor: '#141413',
-      pie1: '#d97757',
-      pie2: '#faf9f5',
-      pie3: '#6a9bcc',
-      pie4: '#b0aea5',
-      pie5: '#6e6a60',
-      pie6: '#d97757',
-      pie7: '#788c5d',
-      pie8: '#2b211d',
+      background: '#000000',
+      primaryColor: '#1c1c1e',
+      primaryTextColor: '#f5f5f7',
+      primaryBorderColor: '#636366',
+      secondaryColor: '#2c2c2e',
+      secondaryTextColor: '#f5f5f7',
+      secondaryBorderColor: '#48484a',
+      tertiaryColor: '#1c1c1e',
+      tertiaryTextColor: '#f5f5f7',
+      tertiaryBorderColor: '#3a3a3c',
+      lineColor: '#98989d',
+      textColor: '#f5f5f7',
+      mainBkg: '#1c1c1e',
+      nodeBorder: '#636366',
+      nodeTextColor: '#f5f5f7',
+      clusterBkg: '#1c1c1e',
+      clusterBorder: '#3a3a3c',
+      titleColor: '#f5f5f7',
+      edgeLabelBackground: '#000000',
+      labelBackground: '#000000',
+      noteBkgColor: '#0a2a4a',
+      noteTextColor: '#f5f5f7',
+      noteBorderColor: '#0a84ff',
+      actorBkg: '#1c1c1e',
+      actorBorder: '#636366',
+      actorTextColor: '#f5f5f7',
+      actorLineColor: '#98989d',
+      signalColor: '#98989d',
+      signalTextColor: '#f5f5f7',
+      labelBoxBkgColor: '#1c1c1e',
+      labelBoxBorderColor: '#3a3a3c',
+      labelTextColor: '#f5f5f7',
+      loopTextColor: '#f5f5f7',
+      activationBkgColor: '#2c2c2e',
+      activationBorderColor: '#636366',
+      sequenceNumberColor: '#1c1c1e',
+      pie1: '#0a84ff',
+      pie2: '#30d158',
+      pie3: '#ff9f0a',
+      pie4: '#ff375f',
+      pie5: '#bf5af2',
+      pie6: '#64d2ff',
+      pie7: '#ac8e68',
+      pie8: '#98989d',
       pieTitleTextSize: '14px',
       pieSectionTextSize: '13px',
       pieLegendTextSize: '13px',
@@ -262,7 +262,7 @@
     if (!api || typeof api.initialize !== 'function' || api.cfPatched) return api;
     const initialize = api.initialize.bind(api);
     api.initialize = (options) => {
-      // Keep whatever the caller asked for, except the parts Cloud Style owns.
+      // Keep whatever the caller asked for, except the parts Apple Style owns.
       initialize({ ...options, ...(isDark() ? DARK : LIGHT) });
     };
     api.cfPatched = true;

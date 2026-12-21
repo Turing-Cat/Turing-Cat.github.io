@@ -1,0 +1,21 @@
+{%- comment -%}
+  A small category colour used only for the dot and the low-opacity aura.
+  Text, links and buttons stay on the single system-blue accent.
+{%- endcomment -%}
+{%- assign aa_category = include.post.categories | first | default: '随笔' -%}
+{%- assign aa_cat_key = aa_category | downcase -%}
+{%- assign aa_tone = 'blue' -%}
+{%- case aa_cat_key -%}
+  {%- when 'agent', 'ai' -%}
+    {%- assign aa_tone = 'blue' -%}
+  {%- when '认知' -%}
+    {%- assign aa_tone = 'amber' -%}
+  {%- when '工具' -%}
+    {%- assign aa_tone = 'green' -%}
+  {%- when '网络' -%}
+    {%- assign aa_tone = 'cyan' -%}
+  {%- when '人生', '生活', '随笔' -%}
+    {%- assign aa_tone = 'rose' -%}
+  {%- when '技术', '踩坑' -%}
+    {%- assign aa_tone = 'violet' -%}
+{%- endcase -%}

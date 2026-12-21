@@ -15,6 +15,7 @@ timezone: Asia/Shanghai
 # ↓ --------------------------
 
 title: Turing-Cat的博客 # the main title
+brand_name: Turing-Cat # short wordmark used in the top bar and footer
 
 tagline: 技术 · 生活 · 思考 # it will display as the subtitle
 

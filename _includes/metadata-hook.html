@@ -1,24 +1,22 @@
 <!-- A placeholder to allow defining custom metadata -->
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F5">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413">
-<!-- Brand type: Poppins carries the headings, Lora the body copy. Both swap
-     in, so preload the two faces that paint first. -->
-<link
-  rel="preload"
-  href="{{ '/assets/fonts/poppins-600-latin.woff2' | relative_url }}"
-  as="font"
-  type="font/woff2"
-  crossorigin
->
-<link
-  rel="preload"
-  href="{{ '/assets/fonts/lora-400-latin.woff2' | relative_url }}"
-  as="font"
-  type="font/woff2"
-  crossorigin
->
-<!-- Claude Style: give Mermaid the same palette as the rest of the site.
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<!-- The scroll-reveal styles hide [data-aa-reveal] until apple-ui.js marks it
+     visible. Setting the flag here, before the body is parsed, avoids a flash
+     of the final layout. If the deferred script never boots, the timer removes
+     the flag so content can never stay hidden. -->
+<script>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('aa-js');
+    window.setTimeout(() => {
+      if (!root.classList.contains('aa-ui-ready')) root.classList.remove('aa-js');
+    }, 2500);
+  })();
+</script>
+<!-- Apple Editorial: give Mermaid the same palette as the rest of the site.
      Loaded synchronously, before the theme's deferred scripts, so it can wrap
      `mermaid.initialize`; the theme then renders once, with these tokens, and
      again with them after every light/dark toggle. -->
-<script src="{{ '/assets/js/cf-mermaid.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/apple-mermaid.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/apple-ui.js' | relative_url }}"></script>

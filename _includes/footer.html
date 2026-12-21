@@ -1,0 +1,50 @@
+{%- comment -%}
+  Editorial footer: a short publisher statement, the site's own pages, and
+  direct ways to follow. The previous one-line Jekyll/Chirpy credit moved to
+  the legal row.
+{%- endcomment -%}
+<footer class="aa-footer" aria-label="站点信息">
+  <div class="aa-shell aa-footer__inner">
+    <div class="aa-footer__brand">
+      <a class="aa-footer__wordmark" href="{{ '/' | relative_url }}">
+        {{- site.brand_name | default: site.title -}}
+      </a>
+      <p class="aa-footer__tagline">{{ site.tagline }}</p>
+      <p class="aa-footer__desc">{{ site.description }}</p>
+    </div>
+
+    <nav class="aa-footer__col" aria-label="页脚导航">
+      <p class="aa-footer__heading">浏览</p>
+      <a href="{{ '/' | relative_url }}">首页</a>
+      {%- for tab in site.tabs -%}
+        {%- capture tab_name -%}{{ tab.url | split: '/' }}{%- endcapture -%}
+        {%- assign tab_label = site.data.locales[lang].tabs.[tab_name] | default: tab.title -%}
+        <a href="{{ tab.url | relative_url }}">{{ tab_label }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="aa-footer__col">
+      <p class="aa-footer__heading">联系</p>
+      {%- if site.github.username -%}
+        <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {%- endif -%}
+      {%- if site.social.email -%}
+        <a href="mailto:{{ site.social.email }}">Email</a>
+      {%- endif -%}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </div>
+
+  <div class="aa-shell aa-footer__legal">
+    <p>
+      © {{ 'now' | date: '%Y' }} {{ site.social.name }}. 保留所有权利。
+    </p>
+    <p>
+      本站由
+      <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a>
+      与
+      <a href="https://github.com/cotes2020/jekyll-theme-chirpy" target="_blank" rel="noopener">Chirpy</a>
+      构建。
+    </p>
+  </div>
+</footer>

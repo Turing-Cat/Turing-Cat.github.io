@@ -1,0 +1,29 @@
+{%- comment -%}
+  A short plain-text preview. It stops at the first code block or table so
+  a list of reading material never starts reciting source code. A description
+  in front matter wins when present.
+{%- endcomment -%}
+{%- assign aa_len = include.length | default: 120 -%}
+{%- assign aa_post = include.post -%}
+{%- if aa_post.description -%}
+  {{- aa_post.description | strip_html | strip_newlines | truncate: aa_len -}}
+{%- else -%}
+  {%- assign aa_text = aa_post.content -%}
+  {%- assign aa_text = aa_text | split: '<pre' | first -%}
+  {%- assign aa_text = aa_text | split: '<div class="language' | first -%}
+  {%- assign aa_text = aa_text | split: '<table' | first -%}
+  {%- assign aa_text = aa_text | strip_html | replace: '&nbsp;', ' ' -%}
+  {%- assign aa_text = aa_text | newline_to_br | replace: '<br />', ' ' | strip_newlines | strip -%}
+  {%- assign aa_text = aa_text | truncate: aa_len -%}
+  {%- if aa_text == '' or aa_text == '...' -%}
+    {%- assign aa_text = aa_post.content
+      | strip_html
+      | newline_to_br
+      | replace: '<br />', ' '
+      | strip_newlines
+      | strip
+      | truncate: aa_len
+    -%}
+  {%- endif -%}
+  {{- aa_text -}}
+{%- endif -%}

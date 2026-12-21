@@ -1,0 +1,31 @@
+{%- assign post = include.post -%}
+{%- include aa-tone.html post=post -%}
+{%- include aa-issue.html post=post -%}
+{%- assign primary_category = post.categories | first | default: '文章' -%}
+{%- capture aa_summary -%}{%- include aa-summary.html post=post length=110 -%}{%- endcapture -%}
+
+<article
+  class="aa-river__item"
+  data-aa-tone="{{ aa_tone }}"
+  data-aa-reveal
+  {% if include.delay %}style="--aa-delay: {{ include.delay }}ms"{% endif %}
+>
+  <a class="aa-river__link" href="{{ post.url | relative_url }}">
+    <span class="aa-river__index" aria-hidden="true">{{ aa_issue_text }}</span>
+    <span class="aa-river__main">
+      <span class="aa-river__meta">
+        <span class="aa-dot" aria-hidden="true"></span>
+        {{ primary_category }}
+        <span class="aa-sep" aria-hidden="true">·</span>
+        {{ post.date | date: '%Y年%-m月%-d日' }}
+      </span>
+      <h3 class="aa-river__title">{{ post.title }}</h3>
+      <span class="aa-river__excerpt">{{ aa_summary }}</span>
+    </span>
+    <span class="aa-river__arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </span>
+  </a>
+</article>

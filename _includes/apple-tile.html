@@ -1,0 +1,47 @@
+{%- assign post = include.post -%}
+{%- include aa-tone.html post=post -%}
+{%- include aa-issue.html post=post -%}
+{%- assign primary_category = post.categories | first | default: '文章' -%}
+{%- assign tile_size = include.size | default: 'md' -%}
+{%- assign tile_tone = include.tone | default: 'paper' -%}
+{%- assign excerpt_length = 96 -%}
+{%- if tile_size == 'lg' -%}
+  {%- assign excerpt_length = 150 -%}
+{%- elsif tile_size == 'sm' -%}
+  {%- assign excerpt_length = 66 -%}
+{%- endif -%}
+{%- capture aa_summary -%}{%- include aa-summary.html post=post length=excerpt_length -%}{%- endcapture -%}
+
+<div
+  class="aa-tile-shell"
+  data-aa-reveal
+  {% if include.delay %}style="--aa-delay: {{ include.delay }}ms"{% endif %}
+>
+  <article class="aa-tile aa-tile--{{ tile_tone }} aa-tile--{{ tile_size }}" data-aa-tone="{{ aa_tone }}">
+    <a class="aa-tile__link" href="{{ post.url | relative_url }}">
+      <div class="aa-tile__top">
+        <span class="aa-tile__cat">
+          <span class="aa-dot" aria-hidden="true"></span>
+          {{ primary_category }}
+        </span>
+        <span class="aa-tile__num">No. {{ aa_issue_text }}</span>
+      </div>
+
+      <div class="aa-tile__body">
+        <h3 class="aa-tile__title">{{ post.title }}</h3>
+        <p class="aa-tile__excerpt">{{ aa_summary }}</p>
+      </div>
+
+      <div class="aa-tile__foot">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y年%-m月%-d日' }}</time>
+        <span class="aa-tile__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </div>
+
+      <span class="aa-tile__ghost" aria-hidden="true">{{ aa_issue_text }}</span>
+    </a>
+  </article>
+</div>

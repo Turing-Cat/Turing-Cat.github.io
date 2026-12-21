@@ -1,0 +1,43 @@
+<!--
+  Jekyll Simple Search loader
+  See: <https://github.com/christian-fei/Simple-Jekyll-Search>
+
+  The result markup is local to this site: a row per story, with a category
+  line, a title and a two-line excerpt. The theme's default template printed
+  the whole search JSON excerpt inside a generic card.
+-->
+
+{% capture result_elem %}
+  <article class="aa-result">
+    <a class="aa-result__link" href="{url}">
+      <span class="aa-result__meta">{categories}{tags}</span>
+      <h2 class="aa-result__title">{title}</h2>
+      <span class="aa-result__excerpt">{content}</span>
+    </a>
+  </article>
+{% endcapture %}
+
+{% capture not_found %}<p class="aa-search-empty">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('search-input'),
+      resultsContainer: document.getElementById('search-results'),
+      json: '{{ '/assets/js/data/search.json' | relative_url }}',
+      searchResultTemplate: '{{ result_elem | strip_newlines }}',
+      noResultsText: '{{ not_found | strip_newlines }}',
+      templateMiddleware: function(prop, value, template) {
+        if (prop === 'categories') {
+          if (!value) return '';
+          return `<span class="aa-result__cat">${value}</span>`;
+        }
+
+        if (prop === 'tags') {
+          if (!value) return '';
+          return `<span class="aa-result__tags">${value}</span>`;
+        }
+      }
+    });
+  });
+</script>

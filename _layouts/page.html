@@ -1,0 +1,39 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+<article class="aa-page">
+  {% if page.layout == 'page' or page.collection == 'tabs' %}
+    {% assign tab_key = page.title | downcase %}
+    {% assign title = site.data.locales[lang].tabs[tab_key] | default: page.title %}
+
+    {%- case tab_key -%}
+      {%- when 'categories' -%}
+        {%- assign page_lede = '按主题浏览全部文章。' -%}
+      {%- when 'tags' -%}
+        {%- assign page_lede = '沿着关键词找到相关的文章。' -%}
+      {%- when 'archives' -%}
+        {%- assign page_lede = '按时间回看全部文章。' -%}
+      {%- when 'about' -%}
+        {%- assign page_lede = '关于这个博客，以及写作者。' -%}
+      {%- else -%}
+        {%- assign page_lede = page.description | default: site.description -%}
+    {%- endcase -%}
+
+    <header class="aa-page__head">
+      <p class="aa-kicker">{{ site.brand_name | default: site.title }}</p>
+      <h1 class="dynamic-title">{{ title }}</h1>
+      {% if page_lede %}
+        <p class="aa-page__lede">{{ page_lede }}</p>
+      {% endif %}
+    </header>
+
+    <div class="content">
+      {{ content }}
+    </div>
+  {% else %}
+    {{ content }}
+  {% endif %}
+</article>

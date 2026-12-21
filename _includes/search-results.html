@@ -1,0 +1,11 @@
+<!-- The Search results -->
+
+<div id="search-result-wrapper" class="d-flex justify-content-center d-none">
+  <div class="aa-search-page aa-shell">
+    <p class="aa-eyebrow aa-search-page__eyebrow">搜索</p>
+    <div id="search-hints">
+      {% include_cached trending-tags.html lang=include.lang %}
+    </div>
+    <div id="search-results" class="aa-search-results"></div>
+  </div>
+</div>

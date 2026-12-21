@@ -1,0 +1,105 @@
+{%- comment -%}
+  Mobile navigation drawer. Desktop navigation lives in the top bar; this
+  drawer is only shown below 992px. The global light/dark switch moved to the
+  top bar so there is exactly one #mode-toggle in the document.
+{%- endcomment -%}
+<aside aria-label="侧栏" id="sidebar" class="d-flex flex-column align-items-end">
+  <button type="button" id="sidebar-close" class="aa-drawer-close" aria-label="关闭菜单">
+    <svg class="aa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </svg>
+  </button>
+
+  <header class="profile-wrapper">
+    <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
+      {%- if site.avatar != empty and site.avatar -%}
+        {%- capture avatar_url -%}
+          {% include media-url.html src=site.avatar %}
+        {%- endcapture -%}
+        <img src="{{- avatar_url -}}" width="112" height="112" alt="{{ site.title }} 头像" onerror="this.style.display='none'">
+      {%- endif -%}
+    </a>
+
+    <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+  </header>
+
+  <nav class="flex-column flex-grow-1 w-100 ps-0" aria-label="页面">
+    <ul class="nav">
+      <li class="nav-item{% if page.layout == 'home' %} active{% endif %}">
+        <a
+          href="{{ '/' | relative_url }}"
+          class="nav-link"
+          {% if page.layout == 'home' %}aria-current="page"{% endif %}
+        >
+          <i class="fa-fw fas fa-home" aria-hidden="true"></i>
+          <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
+        </a>
+      </li>
+      {% for tab in site.tabs %}
+        <li class="nav-item{% if tab.url == page.url %} active{% endif %}">
+          <a
+            href="{{ tab.url | relative_url }}"
+            class="nav-link"
+            {% if tab.url == page.url %}aria-current="page"{% endif %}
+          >
+            <i class="fa-fw {{ tab.icon }}" aria-hidden="true"></i>
+            {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    {% for entry in site.data.contact %}
+      {%- if entry.type == 'twitter' and site.twitter.username == 'twitter_username' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign url = null -%}
+
+      {% case entry.type %}
+        {% when 'github', 'twitter' %}
+          {%- unless site[entry.type].username -%}
+            {%- continue -%}
+          {%- endunless -%}
+          {%- capture url -%}
+            https://{{ entry.type }}.com/{{ site[entry.type].username }}
+          {%- endcapture -%}
+        {% when 'email' %}
+          {%- unless site.social.email -%}
+            {%- continue -%}
+          {%- endunless -%}
+          {%- assign email = site.social.email | split: '@' -%}
+          {%- capture url -%}
+            javascript:location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@')
+          {%- endcapture -%}
+        {% when 'rss' %}
+          {% assign url = '/feed.xml' | relative_url %}
+        {% else %}
+          {% assign url = entry.url %}
+      {% endcase %}
+
+      {% if url %}
+        <a
+          href="{{ url }}"
+          aria-label="{{ entry.type }}"
+          {% assign link_types = '' %}
+          {% unless entry.noblank %}
+            target="_blank"
+            {% assign link_types = 'noopener noreferrer' %}
+          {% endunless %}
+          {% if entry.type == 'mastodon' %}
+            {% assign link_types = link_types | append: ' me' | strip %}
+          {% endif %}
+          {% unless link_types == empty %}
+            rel="{{ link_types }}"
+          {% endunless %}
+        >
+          <i class="{{ entry.icon }}" aria-hidden="true"></i>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</aside>

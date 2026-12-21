@@ -1,0 +1,11 @@
+# Apple Style uses the platform system font, so the theme's Google Fonts
+# stylesheet is replaced with an empty local sheet. The remaining keys are
+# deep-merged from the theme's _data/origin/cors.yml; only the hints for the
+# still-used CDN libraries are kept below.
+webfonts: /assets/css/system-fonts.css
+
+resource_hints:
+  - url: https://cdn.jsdelivr.net
+    links:
+      - rel: preconnect
+      - rel: dns-prefetch
