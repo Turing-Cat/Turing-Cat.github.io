@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="375" viewBox="0 0 720 375" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">三次采样的折算容量</title><desc id="desc">物理内存为 13.32 GiB。三次采样的净节省分别为 5.26、5.80 和 4.86 GiB，折算容量分别为 18.58、19.12 和 18.18 GiB。</desc>
+<style>text{font-family:"Inter","Arial","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="720" height="375" rx="18" fill="#f4f7fc" stroke="none" stroke-width="1.7"/>
+<rect x="30" y="29" width="23" height="23" rx="5" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="64" y="50" fill="#162943" font-size="23" font-weight="600" text-anchor="start">物理内存</text>
+<rect x="216" y="29" width="23" height="23" rx="5" fill="#007666" stroke="none" stroke-width="1.7"/>
+<text x="250" y="50" fill="#162943" font-size="23" font-weight="600" text-anchor="start">压缩净节省</text>
+<text x="690" y="50" fill="#425672" font-size="22" font-weight="500" text-anchor="end">单位 GiB</text>
+<text x="31" y="128" fill="#425672" font-size="23" font-weight="700" text-anchor="start">01</text>
+<rect x="82" y="92" width="346.32" height="55" rx="6" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="255.16" y="129" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">13.32</text>
+<rect x="430.32" y="92" width="134.76" height="55" rx="6" fill="#007666" stroke="none" stroke-width="1.7"/>
+<text x="496.7" y="129" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">+5.26</text>
+<text x="690" y="129" fill="#162943" font-size="28" font-weight="700" text-anchor="end">18.58</text>
+<text x="31" y="220" fill="#425672" font-size="23" font-weight="700" text-anchor="start">02</text>
+<rect x="82" y="184" width="346.32" height="55" rx="6" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="255.16" y="221" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">13.32</text>
+<rect x="430.32" y="184" width="148.79999999999998" height="55" rx="6" fill="#007666" stroke="none" stroke-width="1.7"/>
+<text x="503.71999999999997" y="221" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">+5.80</text>
+<text x="690" y="221" fill="#162943" font-size="28" font-weight="700" text-anchor="end">19.12</text>
+<text x="31" y="312" fill="#425672" font-size="23" font-weight="700" text-anchor="start">03</text>
+<rect x="82" y="276" width="346.32" height="55" rx="6" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="255.16" y="313" fill="#ffffff" font-size="26" font-weight="700" text-anchor="middle">13.32</text>
+<rect x="430.32" y="276" width="124.36000000000001" height="55" rx="6" fill="#007666" stroke="none" stroke-width="1.7"/>
+<text x="491.5" y="313" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">+4.86</text>
+<text x="690" y="313" fill="#162943" font-size="28" font-weight="700" text-anchor="end">18.18</text>
+<path d="M428.32 76V348" stroke="#162943" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 7"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">同一批数据，压缩前后占用多少空间？</title><desc id="desc">原始数据 12.93 GiB，zram 实际占用物理内存 3.71 GiB，约节省 9.2 GiB。</desc>
+<style>text{font-family:"Inter","Arial","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="720" height="316" rx="18" fill="#f4f7fc" stroke="none" stroke-width="1.7"/>
+<text x="34" y="49" fill="#162943" font-size="25" font-weight="600" text-anchor="start">压缩前的数据量</text>
+<text x="686" y="49" fill="#162943" font-size="28" font-weight="700" text-anchor="end">12.93 GiB</text>
+<rect x="34" y="69" width="652" height="42" rx="7" fill="#9eb8e6" stroke="none" stroke-width="1.7"/>
+<path d="M74.75 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M115.5 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M156.25 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M197.0 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M237.75 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M278.5 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M319.25 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M360.0 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M400.75 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M441.5 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M482.25 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M523.0 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M563.75 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M604.5 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M645.25 71v38" stroke="#f4f7fc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M34 114H686L221 171H34Z" fill="#e4eeff"/>
+<path d="M686 114 L221 171" stroke="#2858bb" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<rect x="34" y="174" width="187" height="47" rx="7" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="127.5" y="207" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">3.71 GiB</text>
+<rect x="227" y="174" width="459" height="47" rx="7" fill="#dbf5ec" stroke="none" stroke-width="1.7"/>
+<text x="453.5" y="207" fill="#007666" font-size="24" font-weight="700" text-anchor="middle">节省约 9.2 GiB</text>
+<text x="34" y="265" fill="#162943" font-size="24" font-weight="600" text-anchor="start">zram 实际占用</text>
+<text x="686" y="265" fill="#425672" font-size="22" font-weight="500" text-anchor="end">含内存分配开销</text>
+</svg>

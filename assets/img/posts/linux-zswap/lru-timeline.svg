@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="531" viewBox="0 0 720 531" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">zram 优先时，页面 A 和 B 的去向</title><desc id="desc">10 点 A 占据 zram 最后一个空位。14 点 05 分 B 被换到 SSD，14 点 06 分访问 B 可能要从磁盘读回。</desc>
+<style>text{font-family:"Inter","Arial","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="720" height="531" rx="18" fill="#f4f7fc" stroke="none" stroke-width="1.7"/>
+<text x="271" y="51" fill="#162943" font-size="30" font-weight="700" text-anchor="middle">zram</text>
+<text x="556" y="51" fill="#162943" font-size="30" font-weight="700" text-anchor="middle">SSD</text>
+<text x="271" y="85" fill="#425672" font-size="22" font-weight="500" text-anchor="middle">高优先级 · 100</text>
+<text x="556" y="85" fill="#425672" font-size="22" font-weight="500" text-anchor="middle">低优先级 · 0</text>
+<path d="M128 112H679" stroke="#cbd7e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M112 154V439" stroke="#cbd7e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="104" y="146" width="16" height="16" rx="8" fill="#2858bb" stroke="none" stroke-width="1.7"/>
+<text x="87" y="163" fill="#162943" font-size="22" font-weight="700" text-anchor="end">10:00</text>
+<text x="157" y="224" fill="#425672" font-size="22" font-weight="500" text-anchor="start">A 占了最后一个槽位</text>
+<rect x="169" y="125" width="204" height="59" rx="10" fill="#e4eeff" stroke="none" stroke-width="1.7"/>
+<path d="M181 133h26l11 11v32h-37z" fill="#2858bb"/>
+<path d="M207 133v11h11z" fill="#ffffff"/>
+<text x="199" y="166" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">A</text>
+<text x="293" y="164" fill="#2858bb" font-size="24" font-weight="700" text-anchor="middle">会议记录</text>
+<rect x="454" y="125" width="204" height="59" rx="10" fill="#ffffff" stroke="#cbd7e4" stroke-width="1.7"/>
+<text x="556" y="163" fill="#667b95" font-size="23" font-weight="500" text-anchor="middle">未使用</text>
+<rect x="104" y="289" width="16" height="16" rx="8" fill="#b64211" stroke="none" stroke-width="1.7"/>
+<text x="87" y="306" fill="#162943" font-size="22" font-weight="700" text-anchor="end">14:05</text>
+<text x="157" y="367" fill="#425672" font-size="22" font-weight="500" text-anchor="start">zram 已满，B 换出到磁盘</text>
+<rect x="169" y="268" width="204" height="59" rx="10" fill="#e4eeff" stroke="none" stroke-width="1.7"/>
+<path d="M181 276h26l11 11v32h-37z" fill="#2858bb"/>
+<path d="M207 276v11h11z" fill="#ffffff"/>
+<text x="199" y="309" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">A</text>
+<text x="293" y="307" fill="#2858bb" font-size="24" font-weight="700" text-anchor="middle">会议记录</text>
+<rect x="454" y="268" width="204" height="59" rx="10" fill="#ffeadb" stroke="none" stroke-width="1.7"/>
+<path d="M466 276h26l11 11v32h-37z" fill="#b64211"/>
+<path d="M492 276v11h11z" fill="#ffffff"/>
+<text x="484" y="309" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">B</text>
+<text x="578" y="307" fill="#b64211" font-size="24" font-weight="700" text-anchor="middle">API 文档</text>
+<rect x="104" y="431" width="16" height="16" rx="8" fill="#b64211" stroke="none" stroke-width="1.7"/>
+<text x="87" y="448" fill="#162943" font-size="22" font-weight="700" text-anchor="end">14:06</text>
+<text x="157" y="509" fill="#425672" font-size="22" font-weight="500" text-anchor="start">切回 API 文档，可能要从 SSD 读回 B</text>
+<rect x="169" y="410" width="204" height="59" rx="10" fill="#e4eeff" stroke="none" stroke-width="1.7"/>
+<path d="M181 418h26l11 11v32h-37z" fill="#2858bb"/>
+<path d="M207 418v11h11z" fill="#ffffff"/>
+<text x="199" y="451" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">A</text>
+<text x="293" y="449" fill="#2858bb" font-size="24" font-weight="700" text-anchor="middle">会议记录</text>
+<rect x="454" y="410" width="204" height="59" rx="10" fill="#ffeadb" stroke="none" stroke-width="1.7"/>
+<path d="M466 418h26l11 11v32h-37z" fill="#b64211"/>
+<path d="M492 418v11h11z" fill="#ffffff"/>
+<text x="484" y="451" fill="#ffffff" font-size="24" font-weight="700" text-anchor="middle">B</text>
+<text x="578" y="449" fill="#b64211" font-size="24" font-weight="700" text-anchor="middle">API 文档</text>
+<path d="M144 242H679" stroke="#cbd7e4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 7"/>
+<path d="M144 384H679" stroke="#cbd7e4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="4 7"/>
+<rect x="448" y="404" width="216" height="71" rx="14" fill="none" stroke="#b64211" stroke-width="2.5"/>
+</svg>
