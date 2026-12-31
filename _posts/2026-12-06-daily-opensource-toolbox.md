@@ -20,14 +20,14 @@ mermaid: true
 
 1. **常驻工具优先原生实现。** 终端、SSH、数据库客户端、播放器几乎全天开着，优先选 Zig、Rust、Go 等原生渲染方案，减少 Electron 和 JVM 的常驻开销。
 2. **长任务与本地连接解耦。** 跑 AI 编码任务或远程运维时，会话生命周期应当托管在服务端，不因合盖或断网中断。
-3. **同类工具并存必须有明确分工。** “开箱即用”与“可扩展骨架”、“极致轻量”与“内置 AI”各有适用场景，不强求一个工具覆盖全部需求。
+3. **同类工具并存必须有明确分工。** “多模型开源客户端”与“厂商官方主力”、“极致轻量”与“内置 AI”各有适用场景，不强求一个工具覆盖全部需求。
 4. **分清开源边界。** 开源与否不是一票否决项，但它决定了踩到边角问题时是能直接读源码定位，还是只能查文档和实测。
 
 四个层次的整体结构如下：
 
 ```mermaid
 flowchart LR
-    A[AI Agent<br/>pi / Codex CLI / Claude Code] --> B[代码开发与终端<br/>Ghostty / Rex / Rebased]
+    A[AI Agent<br/>OpenCode / Codex CLI / Claude Code] --> B[代码开发与终端<br/>Ghostty / Rex / Rebased]
     B --> C[远程运维与数据<br/>Motty / Netcatty / dbx]
     C --> D[日常桌面工具<br/>Skwir / MyGo Music]
 
@@ -39,25 +39,25 @@ flowchart LR
 
 ---
 
-## 一、AI Agent：可扩展骨架与开箱即用的分工
+## 一、AI Agent：开源多模型与官方主力的分工
 
-编码 Agent 领域目前没有单一最优解。我同时保留三个工具，核心区别在于**可定制程度、运行形态和开源范围**，遇到复杂问题时也会横向对比它们的方案。
+编码 Agent 领域目前没有单一最优解。我同时保留三个工具，核心区别在于**多模型支持、运行形态和开源范围**，遇到复杂问题时也会横向对比它们的方案。
 
 | 工具 | 定位 | 实现与分发 | 开源范围 | 优势 | 代价 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **pi** | 极简可扩展 harness | npm `@earendil-works/pi-coding-agent` | MIT，客户端开源 | 结构透明，可按需拼装 | 默认功能少，需要自己配扩展 |
+| **OpenCode** | 开源多模型编码 Agent | CLI（`@opencode/cli`）+ Rust 原生桌面端 | MIT，客户端开源 | Rust 原生桌面端流畅低内存，不绑定单一供应商 | 依赖外部模型或网关接入，需自行选型 |
 | **Codex CLI** | 轻量原生 CLI | Rust 核心 + npm 分发壳 | Apache-2.0（仅 CLI 与 TS SDK） | 启动快、长任务内存稳 | 模型权重与推理服务闭源 |
 | **Claude Code** | 开箱即用主力 Agent | npm `@anthropic-ai/claude-code` | 闭源 | 跨文件读写与测试稳定性高 | 客户端与模型均闭源 |
 
-### pi
+### OpenCode
 
-[earendil-works/pi](https://github.com/earendil-works/pi)
+[anomalyco/opencode](https://github.com/anomalyco/opencode)
 
-定位是极简、可扩展的 agent harness（*a minimal, extensible agent harness*）。它刻意不内置 sub-agent 和 plan mode，而是提供 **extensions、skills、prompt 模板、主题** 四类扩展点，并支持打包成 Pi 包发布到 npm。
+开源、不绑定单一供应商的编码 Agent，提供终端 CLI 和 Rust 原生 GPU 渲染的桌面端 **OpenCode Desktop**（没有 Electron 那层常驻开销，交互流畅且内存占用低很多）。内置多模式与子 agent，同时支持 MCP、技能（skills）和插件扩展，配合本地网关可以统一接入多家云模型、订阅和本地模型。
 
-**适合：** 希望清楚掌握每一层行为、按个人工作流组装能力的场景（如按需接入 LSP 诊断、子 agent 并行、git worktree 隔离、MCP、联网检索与会话回退）。
+**适合：** 希望常驻一个流畅低内存的桌面端、按任务随时切换不同模型供应商的日常开发场景。
 
-**代价：** 需要前期自行挑选和维护扩展，不像全功能产品那样开箱即用。
+**代价：** 本身不绑定特定旗舰模型，实际体验很大程度上取决于背后接入的模型质量与网关配置。
 
 ### Codex CLI
 
@@ -193,7 +193,7 @@ Go 编写的原生音乐播放器，运行在作者自研的 MyGo 框架上，�
 
 | 层次 | 工具 | 开源状态 | 地址 |
 | :--- | :--- | :--- | :--- |
-| AI Agent | pi | MIT 开源 | [earendil-works/pi](https://github.com/earendil-works/pi) |
+| AI Agent | OpenCode | MIT 开源 | [anomalyco/opencode](https://github.com/anomalyco/opencode) |
 | AI Agent | Codex CLI | Apache-2.0（CLI / SDK 开源，模型闭源） | [openai/codex](https://github.com/openai/codex) |
 | AI Agent | Claude Code | 闭源 | npm `@anthropic-ai/claude-code` |
 | 代码开发与终端 | Ghostty | MIT 开源 | [ghostty-org/ghostty](https://github.com/ghostty-org/ghostty) |
