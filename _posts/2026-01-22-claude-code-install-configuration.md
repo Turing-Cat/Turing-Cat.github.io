@@ -47,6 +47,12 @@ brew install --cask opencode-desktop
 
 桌面端和 CLI 共用同一份 `~/.config/opencode/opencode.json`，后面接上 magpie 后两边会一起生效。
 
+![OpenCode Desktop 主界面：左侧多会话列表、中间对话区、右侧文件与 Git 变更](/assets/img/posts/opencode/desktop-workspace.webp)
+_OpenCode Desktop 主界面：多项目会话、对话区和右侧文件/Git 视图都在一个原生窗口里。_
+
+![OpenCode Desktop 代码改动卡片与内置预览分栏](/assets/img/posts/opencode/desktop-preview.webp)
+_桌面端内的代码 diff 卡片与右侧分栏预览。_
+
 ### 命令行（CLI）
 
 Linux / macOS / WSL：
@@ -70,6 +76,12 @@ brew install anomalyco/tap/opencode-v2
 ```
 
 装完在项目目录里直接 `opencode`。升级用 `opencode upgrade`（或 `opencode update`）。
+
+![OpenCode 终端 TUI 启动界面](/assets/img/posts/opencode/tui-home.webp)
+_OpenCode TUI 启动界面：支持 `Shift+Tab` 切换 agent、`Ctrl+P` 打开命令面板。_
+
+![OpenCode 终端 TUI 中的代码 diff 与命令执行权限确认](/assets/img/posts/opencode/tui-diff.webp)
+_终端 TUI 里的语法高亮 diff 与命令执行权限确认。_
 
 ## 2. 安装 magpie
 
